@@ -381,6 +381,7 @@ class ResultsAggregator:
 
         return pd.concat(long_results, ignore_index=True)
 
+    
     def unpivot_results(self, sample, module, file, results) -> pd.DataFrame:
         """
         Unpivots a results DataFrame into a long-format DataFrame.
@@ -415,6 +416,80 @@ class ResultsAggregator:
         results_long = results_long[cols]
 
         return results_long
+
+    
+    def create_wide_results(self, outpath: Path, use_raw: bool = False) -> Path | None:
+        outpath = Path(outpath)
+        output_file = outpath / "MMAseq_wide.xlsx"
+    
+        module_frames: dict[str, list[pd.DataFrame]] = {}
+    
+        for sample_name, sample in self.samples.items():
+            # The flat file list identifies which files to process. The mapping
+            # retains the module name associated with each path.
+            path_to_module = {
+                Path(path): module.name
+                for module in sample.modules.values()
+                for path in (module.raw if use_raw else module.results) or []
+            }
+    
+            files = sample.all_raw() if use_raw else sample.all_results()
+    
+            for file in files:
+                file = Path(file)
+    
+                # Only include TSV files.
+                if file.suffix.lower() != ".tsv":
+                    continue
+    
+                if not file.is_file():
+                    logger.warning("Skipping missing results file: %s", file)
+                    continue
+    
+                module_name = path_to_module.get(file)
+                if module_name is None:
+                    logger.warning(
+                        "Could not match results file to a module; skipping: %s",
+                        file,
+                    )
+                    continue
+    
+                try:
+                    results = pd.read_csv(file, sep="\t", dtype=str)
+                except pd.errors.EmptyDataError:
+                    logger.warning("Skipping empty results file: %s", file)
+                    continue
+    
+                # Match the R behavior: move existing sample-related columns
+                # to the front; otherwise add a sample column.
+                sample_columns = [
+                    column
+                    for column in results.columns
+                    if "sample" in column.lower()
+                ]
+                other_columns = [
+                    column
+                    for column in results.columns
+                    if column not in sample_columns
+                ]
+    
+                if sample_columns:
+                    results = results[sample_columns + other_columns]
+                else:
+                    results.insert(0, "sample", sample_name)
+    
+                module_frames.setdefault(module_name, []).append(results)
+    
+        if not module_frames:
+            logger.warning("No readable TSV result files found; no workbook written.")
+            return None
+    
+        # Keep module insertion order, with rows appended in sample/file order.
+        with pd.ExcelWriter(output_file, engine="odf") as writer:
+            for module_name, dataframe in module_frames.items():
+            dataframe.to_excel(writer, sheet_name=module_name, index=False)
+    
+        return output_file
 
 
 def show_failed_logs(module):
@@ -516,80 +591,6 @@ def list_files(samples, raw = False):
                 files.append(res_file)
 
     return files
-
-
-def create_wide_results(self, outpath: Path, use_raw: bool = False) -> Path | None:
-    outpath = Path(outpath)
-    output_file = outpath / "MMAseq_wide.xlsx"
-
-    module_frames: dict[str, list[pd.DataFrame]] = {}
-
-    for sample_name, sample in self.samples.items():
-        # The flat file list identifies which files to process. The mapping
-        # retains the module name associated with each path.
-        path_to_module = {
-            Path(path): module.name
-            for module in sample.modules.values()
-            for path in (module.raw if use_raw else module.results) or []
-        }
-
-        files = sample.all_raw() if use_raw else sample.all_results()
-
-        for file in files:
-            file = Path(file)
-
-            # Only include TSV files.
-            if file.suffix.lower() != ".tsv":
-                continue
-
-            if not file.is_file():
-                logger.warning("Skipping missing results file: %s", file)
-                continue
-
-            module_name = path_to_module.get(file)
-            if module_name is None:
-                logger.warning(
-                    "Could not match results file to a module; skipping: %s",
-                    file,
-                )
-                continue
-
-            try:
-                results = pd.read_csv(file, sep="\t", dtype=str)
-            except pd.errors.EmptyDataError:
-                logger.warning("Skipping empty results file: %s", file)
-                continue
-
-            # Match the R behavior: move existing sample-related columns
-            # to the front; otherwise add a sample column.
-            sample_columns = [
-                column
-                for column in results.columns
-                if "sample" in column.lower()
-            ]
-            other_columns = [
-                column
-                for column in results.columns
-                if column not in sample_columns
-            ]
-
-            if sample_columns:
-                results = results[sample_columns + other_columns]
-            else:
-                results.insert(0, "sample", sample_name)
-
-            module_frames.setdefault(module_name, []).append(results)
-
-    if not module_frames:
-        logger.warning("No readable TSV result files found; no workbook written.")
-        return None
-
-    # Keep module insertion order, with rows appended in sample/file order.
-    with pd.ExcelWriter(output_file, engine="odf") as writer:
-        for module_name, dataframe in module_frames.items():
-        dataframe.to_excel(writer, sheet_name=module_name, index=False)
-
-    return output_file
 
 # Shares the launcher's logger, as only that has handlers attached
 logger = initiate_log("Sample Classes")
