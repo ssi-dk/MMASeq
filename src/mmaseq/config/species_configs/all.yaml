@@ -100,3 +100,6 @@ sistr:
 kmeraligner:
     database: [vancomycin, vancomycinOperon]
     reads: True
+
+rmlst:
+    assembler: shovill
