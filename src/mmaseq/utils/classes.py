@@ -418,7 +418,7 @@ class ResultsAggregator:
         return results_long
 
     
-    def create_wide_results(self, output_file: str, use_raw: bool = False) -> Path | None:
+    def create_wide_results(self, output_file: str) -> Path | None:
         output_file = str(output_file)
     
         module_frames: dict[str, list[pd.DataFrame]] = {}
@@ -429,10 +429,10 @@ class ResultsAggregator:
             path_to_module = {
                 Path(path): module.name
                 for module in sample.modules.values()
-                for path in (module.raw if use_raw else module.results) or []
+                for path in module.raw or []
             }
     
-            files = sample.all_raw() if use_raw else sample.all_results()
+            files = sample.all_raw()
     
             for file in files:
                 file = Path(file)
