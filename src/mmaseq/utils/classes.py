@@ -418,9 +418,8 @@ class ResultsAggregator:
         return results_long
 
     
-    def create_wide_results(self, outpath: Path, use_raw: bool = False) -> Path | None:
-        outpath = Path(outpath)
-        output_file = outpath / "MMAseq_wide.xlsx"
+    def create_wide_results(self, output_file: str, use_raw: bool = False) -> Path | None:
+        output_file = str(output_file)
     
         module_frames: dict[str, list[pd.DataFrame]] = {}
     
