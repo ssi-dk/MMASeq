@@ -486,7 +486,7 @@ class ResultsAggregator:
         # Keep module insertion order, with rows appended in sample/file order.
         with pd.ExcelWriter(output_file, engine="odf") as writer:
             for module_name, dataframe in module_frames.items():
-            dataframe.to_excel(writer, sheet_name=module_name, index=False)
+                dataframe.to_excel(writer, sheet_name=module_name, index=False)
     
         return output_file
 
