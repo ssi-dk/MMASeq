@@ -239,9 +239,9 @@ class Sample:
 
                 module_name = f"{module}_{suffix}" if suffix else module
 
-                log_file = logdir / module. f"{module_name}_{self.name}.log"
+                log_file = logdir / f"{module_name}_{self.name}.log"
                 if rds:
-                    log_file = logdir / "reads" / module. f"{module_name}_{self.name}.log"
+                    log_file = logdir / "reads" / f"{module_name}_{self.name}.log"
 
                 mod = Module(
                     name = module,
