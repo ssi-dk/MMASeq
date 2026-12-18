@@ -103,7 +103,7 @@ rule paired_kmeraligner:
     conda:
         ENVS_DIR / "kmeraligner.yaml"
     log:
-        stdout = f"{logdir}/kmeraligner_{{database}}_{{sample}}.log"
+        stdout = f"{logdir}/reads/kmeraligner_{{database}}_{{sample}}.log"
     message:
         "[kmeraligner]: Running KMA for {wildcards.database} on {wildcards.sample}"
     shell:
@@ -138,7 +138,7 @@ rule kmeraligner_consensus:
     conda:
         ENVS_DIR / "kmeraligner.yaml"
     log:
-        stdout = f"{logdir}/kmeraligner_consensus_{{database}}_{{sample}}.log"
+        stdout = f"{logdir}/reads/kmeraligner_consensus_{{database}}_{{sample}}.log"
     message:
         "[kmeraligner_consensus]: Running KMA for {wildcards.database} on {wildcards.sample}"
     shell:
@@ -169,7 +169,7 @@ rule paired_bowtie2:
     conda:
         ENVS_DIR / "bowtie2.yaml"
     log:
-        stdout = f"{logdir}/bowtie2_{{database}}_{{sample}}.log"
+        stdout = f"{logdir}/reads/bowtie2_{{database}}_{{sample}}.log"
     message:
         "[bowtie2]: Running Bowtie2 for {wildcards.database} on {wildcards.sample} using {threads} thread(s)"
     shell:
@@ -200,7 +200,7 @@ rule paired_seqsero2:
     conda:
         ENVS_DIR / "seqsero2.yaml"
     log:
-        stdout = f"{logdir}/seqsero2_{{sample}}.log"
+        stdout = f"{logdir}/reads/seqsero2_{{sample}}.log"
     message:
         "[seqsero2]: Running seqsero2 on {wildcards.sample}"
     shell:
@@ -232,7 +232,7 @@ rule paired_plasmidfinder:
     conda:
         ENVS_DIR / "plasmidfinder.yaml"
     log:
-        stdout = f"{logdir}/plasmidfinder_{{sample}}.log"
+        stdout = f"{logdir}/reads/plasmidfinder_{{sample}}.log"
     message:
         "[plasmidfinder]: Running PlasmidFinder on {wildcards.sample}"
     shell:
@@ -262,7 +262,7 @@ rule paired_resfinder:
     conda:
         ENVS_DIR / "resfinder.yaml"
     log:
-        stdout = f"{logdir}/resfinder_{{sample}}.log"
+        stdout = f"{logdir}/reads/resfinder_{{sample}}.log"
     message:
         "[resfinder]: Running ResFinder on {wildcards.sample}"
     shell:
@@ -292,7 +292,7 @@ rule paired_pointfinder:
     conda:
         ENVS_DIR / "resfinder.yaml"
     log:
-        stdout = f"{logdir}/pointfinder_{{sample}}.log"
+        stdout = f"{logdir}/reads/pointfinder_{{sample}}.log"
     message:
         "[pointfinder]: Running PointFinder on {wildcards.sample}"
     shell:
@@ -322,7 +322,7 @@ rule paired_disinfinder:
     conda:
         ENVS_DIR / "resfinder.yaml"
     log:
-        stdout = f"{logdir}/disinfinder_{{sample}}.log"
+        stdout = f"{logdir}/reads/disinfinder_{{sample}}.log"
     message:
         "[disinfinder]: Running DisinFinder on {wildcards.sample}"
     shell:
@@ -351,7 +351,7 @@ rule paired_virulencefinder:
     conda:
         ENVS_DIR / "virulencefinder.yaml"
     log:
-        stdout = f"{logdir}/virulencefinder_{{sample}}.log"
+        stdout = f"{logdir}/reads/virulencefinder_{{sample}}.log"
     message:
         "[virulencefinder]: Running VirulenceFinder on {wildcards.sample}"
     shell:
@@ -380,7 +380,7 @@ rule paired_serotypefinder:
     conda:
         ENVS_DIR / "serotypefinder.yaml"
     log:
-        stdout = f"{logdir}/serotypefinder_{{sample}}.log"
+        stdout = f"{logdir}/reads/serotypefinder_{{sample}}.log"
     message:
         "[serotypefinder]: Running SerotypeFinder on {wildcards.sample}"
     shell:
@@ -409,7 +409,7 @@ rule paired_serovar_detector:
     conda:
         ENVS_DIR / "serovar_detector.yaml"
     log:
-        stdout = f"{logdir}/paired/serovar_detector_{{sample}}.log"
+        stdout = f"{logdir}/reads/serovar_detector_{{sample}}.log"
     shell:
         """
         OUTDIR=$(dirname {output.results})
@@ -435,7 +435,7 @@ rule paired_lrefinder:
     conda:
         ENVS_DIR / "py_utls.yaml"
     log:
-        stdout = f"{logdir}/lrefinder_{{database}}_{{sample}}.log"
+        stdout = f"{logdir}/reads/lrefinder_{{database}}_{{sample}}.log"
     message:
         "[LREfinder]: Identify genes and mutations for linezolid resistance in {wildcards.sample}"
     shell:
@@ -458,7 +458,7 @@ rule paired_chtyper:
     output:
         results = f"{outdir}/{{sample}}/raw/paired/chtyper/chtyper_{{database}}.tsv"
     log:
-        stdout = f"{logdir}/chtyper_{{database}}_{{sample}}.log"
+        stdout = f"{logdir}/reads/chtyper_{{database}}_{{sample}}.log"
     message:
         "[chtyper]: Running Chtyper on {wildcards.database} assembly for {wildcards.sample}"
     shell:
@@ -485,7 +485,7 @@ rule paired_kmeraligner_wrangler:
     conda:
         ENVS_DIR / "py_utls.yaml"
     log:
-        stdout = f"{logdir}/kmeraligner_wrangler_{{database}}_{{sample}}.log"
+        stdout = f"{logdir}/reads/kmeraligner_wrangler_{{database}}_{{sample}}.log"
     message:
         "[KMA kmeraligner_wrangler]: Filtering KMA .res result for {wildcards.sample}"
     shell:
