@@ -40,3 +40,6 @@ bcftools:
     view: -v indels -i 'INFO/DP>10'
     ignore: True
     reads: True
+
+rmlst:
+    assembler: spades

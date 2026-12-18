@@ -21,3 +21,5 @@ seqsero2:
 sistr:
   assembler: shovill
 
+rmlst:
+    assembler: shovill

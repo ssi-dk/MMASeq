@@ -22,3 +22,6 @@ mlst:
 
 meningotype:
     assembler: [shovill, skesa, spades]
+    
+rmlst:
+    assembler: shovill
