@@ -139,6 +139,15 @@ def parse_mmaseq():
     )
 
     parser.add_argument(
+        "--widetable",
+        dest="widetable",
+        action="store_true",
+        help=(
+            "Generate a long-format results table. (Default: %(default)s) "
+        )
+    )
+
+    parser.add_argument(
         "--verbosity",
         dest="verbosity",
         type=int,
@@ -471,6 +480,7 @@ def mmaseq(args):
     custom = args.custom
     force = args.force
     longtable = args.longtable
+    widetable = args.widetable
     ignore_assemblies = args.ignore_assemblies
     latency_wait = args.latency_wait
     verbosity = args.verbosity
@@ -566,6 +576,10 @@ def mmaseq(args):
 
         logger.info(f"Creating long table output to: {long_file}")
         long.to_csv(long_file, sep = "\t", index = False)
+
+    if widetable:
+        wide_file = outdir / "MMAseq_wide.ods"
+        results_aggregator.create_wide_results(wide_file)
 
     if run_status != 0:
         logger.error("Something went wrong while executing snakemake.")

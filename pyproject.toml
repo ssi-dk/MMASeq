@@ -12,6 +12,7 @@ license = { file = "LICENSE" }
 dependencies = [
     "snakemake",
     "pandas",
+    "odfpy"
 ]
 authors = [
     {name = "Kasper Thystrup Karstensen", email = "kathka@gmail.com"},
