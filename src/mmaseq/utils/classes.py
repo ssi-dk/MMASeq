@@ -433,7 +433,7 @@ class ResultsAggregator:
                 for path in module.raw or []
             }
     
-            files = sample.all_raw()
+            files = sample.all_results()
     
             for file in files:
                 file = Path(file)
