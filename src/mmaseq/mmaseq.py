@@ -139,11 +139,11 @@ def parse_mmaseq():
     )
 
     parser.add_argument(
-        "--widetable",
-        dest="widetable",
+        "--no_widetable",
+        dest="no_widetable",
         action="store_true",
         help=(
-            "Generate a long-format results table. (Default: %(default)s) "
+            "Don't generate a human readable results in an OpenDocument Spreadsheet with aggregated results. (Default: %(default)s) "
         )
     )
 
@@ -480,7 +480,7 @@ def mmaseq(args):
     custom = args.custom
     force = args.force
     longtable = args.longtable
-    widetable = args.widetable
+    no_widetable = args.no_widetable
     ignore_assemblies = args.ignore_assemblies
     latency_wait = args.latency_wait
     verbosity = args.verbosity
@@ -577,7 +577,7 @@ def mmaseq(args):
         logger.info(f"Creating long table output to: {long_file}")
         long.to_csv(long_file, sep = "\t", index = False)
 
-    if widetable:
+    if not no_widetable:
         wide_file = outdir / "MMAseq_wide.ods"
         results_aggregator.create_wide_results(wide_file)
 
